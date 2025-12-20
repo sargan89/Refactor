@@ -551,7 +551,7 @@ hr {
   display: block;
 }
 
-.collection .full-unstyled-link {
+.collection .card__heading a {
   text-align: center;
 }
 
