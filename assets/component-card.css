@@ -482,6 +482,10 @@
   color: rgb(var(--color-foreground));
 }
 
+.collection .card-information > .price {
+  text-align: center;
+}
+
 .card--horizontal .card-information > .price {
   color: rgba(var(--color-foreground), 0.75);
 }
