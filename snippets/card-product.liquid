@@ -123,15 +123,6 @@
                 {{ card_product.title | escape }}
               </a>
             </h3>
-
-            <form method="post" action="/cart/add" class="product-card__form">
-              <input type="hidden" name="id" value="{{ card_product.id }}">
-
-              <button type="submit" class="product-card__add-to-cart">
-                Add to cart – $100
-              </button>
-            </form>
-
           </div>
           <div class="card__badge {{ settings.badge_position }}">
             {%- if card_product.available == false -%}
@@ -215,8 +206,14 @@
 
             {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
 
+            <form method="post" action="/cart/add" class="product-card__form">
+              <input type="hidden" name="id" value="{{ card_product.id }}">
 
-            <div>test</div>
+              <button type="submit" class="product-card__add-to-cart">
+                Add to cart – $100
+              </button>
+            </form>
+
 
             {%- if card_product.quantity_price_breaks_configured? -%}
               {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
