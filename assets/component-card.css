@@ -309,6 +309,10 @@
   margin-bottom: 0;
 }
 
+.collection .card__heading a {
+  text-align: center;
+}
+
 .card--horizontal .card__heading,
 .card--horizontal .price__container .price-item,
 .card--horizontal__quick-add {
