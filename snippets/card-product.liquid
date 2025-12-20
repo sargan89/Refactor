@@ -124,21 +124,15 @@
               </a>
             </h3>
 
-            {% assign variant = card_product.selected_or_first_available_variant %}
-
-            {% if variant.available %}
+            
               <form method="post" action="/cart/add" class="product-card__form">
-                <input type="hidden" name="id" value="{{ variant.id }}">
+                <input type="hidden" name="id" value="{{ card_product.id }}">
 
                 <button type="submit" class="product-card__add-to-cart">
-                  Add to cart – {{ variant.price | money }}
+                  Add to cart – $100
                 </button>
               </form>
-            {% else %}
-              <button class="product-card__add-to-cart disabled" disabled>
-                Sold out
-              </button>
-            {% endif %}
+            
 
           </div>
           <div class="card__badge {{ settings.badge_position }}">
