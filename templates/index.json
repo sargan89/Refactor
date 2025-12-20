@@ -39,13 +39,13 @@
         "padding_bottom": 0
       }
     },
-    "featured_collection_ghkDeC": {
+    "featured_collection_hLMekP": {
       "type": "featured-collection",
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "collection": "featured-products",
         "products_to_show": 4,
-        "title": "Featured products",
+        "title": "Featured collection",
         "heading_size": "h1",
         "description": "",
         "show_description": false,
@@ -71,6 +71,6 @@
   },
   "order": [
     "rich_text",
-    "featured_collection_ghkDeC"
+    "featured_collection_hLMekP"
   ]
 }
