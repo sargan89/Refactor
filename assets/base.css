@@ -551,6 +551,10 @@ hr {
   display: block;
 }
 
+.collection .full-unstyled-link {
+  text-align: center;
+}
+
 .placeholder {
   background-color: rgba(var(--color-foreground), 0.04);
   color: rgba(var(--color-foreground), 0.55);
