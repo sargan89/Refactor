@@ -551,10 +551,6 @@ hr {
   display: block;
 }
 
-.collection .card__heading a {
-  text-align: center;
-}
-
 .placeholder {
   background-color: rgba(var(--color-foreground), 0.04);
   color: rgba(var(--color-foreground), 0.55);
