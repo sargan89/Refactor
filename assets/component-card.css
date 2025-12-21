@@ -314,6 +314,8 @@
 }
 
 .collection .card__heading a {
+  font-family: 'Gothic A1', sans-serif;
+  font-weight: 700;
   text-align: center;
   font-size: 22px;
   line-height: 42px;
