@@ -290,6 +290,7 @@
           </div>
         </div>
 
+        <div class="form">
         {% assign variant = card_product.selected_or_first_available_variant %}
         {% if variant.available %}
           <form method="post" action="/cart/add" class="product-card__form">
@@ -304,6 +305,7 @@
             Sold out
           </button>
         {% endif %}
+        </div>
 
         {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
         {% if quick_add == 'standard' %}
