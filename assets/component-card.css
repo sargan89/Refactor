@@ -536,7 +536,7 @@
   --border-offset: none;
 }
 
-.collection .quick-add__submit:hover {
+.collection .quick-add__submit:after {
    --border-offset: none;
 }
 
