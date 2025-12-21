@@ -537,7 +537,7 @@
 }
 
 .collection .quick-add__submit:after {
-   --border-offset: none;
+  --border-opacity: none;
 }
 
 /* Card Shapes */
