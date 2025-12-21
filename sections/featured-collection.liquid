@@ -92,7 +92,7 @@
       {%- endif -%}
     </div>
 
-    {% assign cart_product_ids = '' %}
+    {% assign cart_product_ids = ',' %}
 
     {% for item in cart.items %}
       {% assign cart_product_ids = cart_product_ids
