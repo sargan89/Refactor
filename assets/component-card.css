@@ -520,13 +520,15 @@
 
 .collection .card-information .product-card__add-to-cart {
   margin-top: 10px;
-  width: 124px;
+  width: 285px;
   height: 62px;
-  padding-top: 10px;
-  background: #464B90;
+  padding-top: 7px;
+  background: #464b90;
   color: #fff;
   font-size: 14px;
   cursor: pointer;
+  border: none;
+  border-radius: 30px;
 }
 
 .collection .card-information .product-card__add-to-cart.disabled {
