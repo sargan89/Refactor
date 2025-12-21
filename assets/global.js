@@ -1330,18 +1330,49 @@ class CartPerformance {
     );
   }
 }
+
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('/cart.js')
-    .then(response => response.json())
-    .then(cart => {
-      const productIdsInCart = cart.items.map(item => item.product_id);
+  document.addEventListener('submit', async (event) => {
+    const form = event.target;
 
-      document.querySelectorAll('[data-product-id]').forEach(card => {
-        const productId = Number(card.dataset.productId);
+    if (!form.matches('form[action="/cart/add"]')) return;
 
-        if (productIdsInCart.includes(productId)) {
-          card.remove();
-        }
-      });
+    event.preventDefault();
+
+    //Add to cart (Ajax)
+    const formData = new FormData(form);
+
+    await fetch('/cart/add.js', {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
     });
+
+    //Find Featured Collection section
+    const section = document.querySelector('section[id^="shopify-section-"][id*="featured_collection"]');
+
+    if (!section) return;
+
+    //Extract section id
+    // shopify-section-template--...__featured_collection_hLMekP
+    const sectionId = section.id.replace('shopify-section-', '');
+
+    //Re-render section via Section Rendering API
+    const response = await fetch(`/?sections=${sectionId}`);
+    const sections = await response.json();
+
+    const newHtml = sections[sectionId];
+    if (!newHtml) return;
+
+    //Replace section DOM
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(newHtml, 'text/html');
+    const newSection = doc.querySelector('section');
+
+    if (newSection) {
+      section.replaceWith(newSection);
+    }
+  });
 });
