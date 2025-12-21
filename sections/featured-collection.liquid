@@ -118,8 +118,8 @@
                 {% assign lazy_load = true %}
               {% endif %}
               
-              {% unless cart_product_ids contains product.id %}
-                <!-- product card -->
+              {% assign current_product_id = ',' | append: product.id | append: ',' %}
+              {% unless cart_product_ids contains current_product_id %}
                 {% render 'card-product',
                   product: product,
                   show_quick_add: true
