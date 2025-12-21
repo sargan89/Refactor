@@ -536,6 +536,10 @@
   --border-offset: none;
 }
 
+.collection .quick-add__submit:hover {
+   --border-offset: none;
+}
+
 /* Card Shapes */
 
 .card--shape .card__content {
