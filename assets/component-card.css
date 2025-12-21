@@ -532,14 +532,14 @@
 }
 
 .collection .title {
+  font-size: 42px;
+  line-height: 42px;
   text-align: center;
   color: #656874;
 }
 
 .collection .card-information .product-card__form {
   text-align: center;
-  font-size: 42px;
-  line-height: 42px;
 }
 
 .collection .quick-add {
