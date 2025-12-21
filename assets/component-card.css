@@ -526,6 +526,7 @@
   margin-top: 10px;
   width: 285px;
   height: 62px;
+  min-width: initial;
   padding-top: 7px;
   background: #464b90;
   color: #fff;
@@ -534,6 +535,7 @@
   border: none;
   border-radius: 30px;
   --border-offset: none;
+  margin: 0 auto;
 }
 
 .collection .quick-add__submit:after {
