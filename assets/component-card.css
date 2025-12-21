@@ -420,8 +420,10 @@
     text-decoration: underline;
     text-underline-offset: 0.3rem;
   }
+}
 
-  .collection .card__media .media img {
+@media screen and (max-width: 990px) {
+.collection .card__media .media img {
     max-width: initial;
   }
 }
