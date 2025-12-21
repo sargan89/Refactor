@@ -423,9 +423,6 @@
 }
 
 @media screen and (max-width: 990px) {
-  slider-component.page-width {
-    padding: 0;
-  }
   .collection .card__media .media img {
     max-width: initial;
   }
