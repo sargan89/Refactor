@@ -206,7 +206,7 @@
 
             {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
 
-            {% assign variant = product.selected_or_first_available_variant %}
+            {% assign variant = card_product.selected_or_first_available_variant %}
             {% if variant.available %}
               <form method="post" action="/cart/add" class="product-card__form">
                 <input type="hidden" name="id" value="{{ variant.id }}">
