@@ -551,6 +551,8 @@
 }
 
 .collection .quick-add__submit {
+  font-family: 'Gothic A1', sans-serif;
+  font-weight: 400;
   margin-top: 10px;
   width: 285px;
   height: 62px;
