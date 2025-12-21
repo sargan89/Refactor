@@ -539,6 +539,9 @@
 .collection .quick-add__submit:after {
   --border-opacity: none;
 }
+.collection .quick-add__submit .btn-price {
+  margin-left: 5px;
+}
 
 /* Card Shapes */
 
