@@ -103,6 +103,16 @@
         {% assign skip_card_product_styles = false %}
 
         {%- if section.settings.collection.products.size > 0 -%}
+
+          {% assign cart_product_ids = ',' %}
+          {% if cart and cart.items %}
+            {% for item in cart.items %}
+              {% assign cart_product_ids = cart_product_ids
+                | append: item.product.id
+                | append: ',' %}
+            {% endfor %}
+          {% endif %}
+
           {% assign lazy_load = false %}
           {% paginate section.settings.collection.products by section.settings.products_to_show %}
             {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
@@ -110,16 +120,15 @@
                 {% assign lazy_load = true %}
               {% endif %}
               
-              {% assign cart_product_ids = ',' %}
+              {% assign current_product_id = ',' | append: product.id | append: ',' %}
 
-              {% if cart and cart.items %}
-                {% for item in cart.items %}
-                  {% assign cart_product_ids = cart_product_ids
-                    | append: item.product.id
-                    | append: ',' %}
-                {% endfor %}
-              {% endif %}
-              
+              {% unless cart_product_ids contains current_product_id %}
+                {% render 'card-product',
+                  product: product,
+                  show_quick_add: true
+                %}
+              {% endunless %}
+
               <li
                 id="Slide-{{ section.id }}-{{ forloop.index }}"
                 class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
