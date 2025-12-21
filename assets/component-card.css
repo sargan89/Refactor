@@ -533,6 +533,7 @@
   cursor: pointer;
   border: none;
   border-radius: 30px;
+  --border-offset: none;
 }
 
 /* Card Shapes */
