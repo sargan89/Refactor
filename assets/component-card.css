@@ -315,6 +315,9 @@
 
 .collection .card__heading a {
   text-align: center;
+  font-size: 22px;
+  line-height: 42px;
+  color: #656874;
 }
 
 .card--horizontal .card__heading,
