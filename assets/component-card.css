@@ -514,6 +514,21 @@
   margin-top: 1rem;
 }
 
+.collection .card-information .product-card__add-to-cart {
+  margin-top: 10px;
+  padding: 10px 14px;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.collection .card-information .product-card__add-to-cart.disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
 /* Card Shapes */
 
 .card--shape .card__content {
