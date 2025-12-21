@@ -206,13 +206,20 @@
 
             {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
 
-            <form method="post" action="/cart/add" class="product-card__form">
-              <input type="hidden" name="id" value="{{ card_product.id }}">
+            {% assign variant = product.selected_or_first_available_variant %}
+            {% if variant.available %}
+              <form method="post" action="/cart/add" class="product-card__form">
+                <input type="hidden" name="id" value="{{ variant.id }}">
 
-              <button type="submit" class="product-card__add-to-cart">
-                Add to cart – $100
+                <button type="submit" class="product-card__add-to-cart">
+                  Add to cart – {{ variant.price | money }}
+                </button>
+              </form>
+            {% else %}
+              <button class="product-card__add-to-cart disabled" disabled>
+                Sold out
               </button>
-            </form>
+            {% endif %}
 
 
             {%- if card_product.quantity_price_breaks_configured? -%}
