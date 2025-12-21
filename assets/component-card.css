@@ -296,6 +296,10 @@
   width: 100%;
 }
 
+.collection .card__media .media img {
+  max-width: 520px;
+}
+
 .card__inner:not(.ratio) > .card__content {
   height: 100%;
 }
