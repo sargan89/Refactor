@@ -520,8 +520,9 @@
 
 .collection .card-information .product-card__add-to-cart {
   margin-top: 10px;
-  padding: 10px 14px;
   width: 124px;
+  height: 62px;
+  padding-top: 10px;
   background: #464B90;
   color: #fff;
   font-size: 14px;
