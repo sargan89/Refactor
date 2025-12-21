@@ -522,7 +522,7 @@
   text-align: center;
 }
 
-.collection .card-information .product-card__add-to-cart {
+.collection .quick-add__submit {
   margin-top: 10px;
   width: 285px;
   height: 62px;
@@ -533,10 +533,6 @@
   cursor: pointer;
   border: none;
   border-radius: 30px;
-}
-
-.collection .card-information .product-card__add-to-cart.disabled {
-  display: none;
 }
 
 /* Card Shapes */
