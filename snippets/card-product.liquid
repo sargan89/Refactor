@@ -206,22 +206,6 @@
 
             {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
 
-            {% assign variant = card_product.selected_or_first_available_variant %}
-            {% if variant.available %}
-              <form method="post" action="/cart/add" class="product-card__form">
-                <input type="hidden" name="id" value="{{ variant.id }}">
-
-                <button type="submit" class="product-card__add-to-cart">
-                  Add to cart – {{ variant.price | money }}
-                </button>
-              </form>
-            {% else %}
-              <button class="product-card__add-to-cart disabled" disabled>
-                Sold out
-              </button>
-            {% endif %}
-
-
             {%- if card_product.quantity_price_breaks_configured? -%}
               {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                 {% liquid
@@ -305,6 +289,22 @@
             {%- endif -%}
           </div>
         </div>
+
+        {% assign variant = card_product.selected_or_first_available_variant %}
+        {% if variant.available %}
+          <form method="post" action="/cart/add" class="product-card__form">
+            <input type="hidden" name="id" value="{{ variant.id }}">
+
+            <button type="submit" class="product-card__add-to-cart">
+              Add to cart – {{ variant.price | money }}
+            </button>
+          </form>
+        {% else %}
+          <button class="product-card__add-to-cart disabled" disabled>
+            Sold out
+          </button>
+        {% endif %}
+
         {% assign product_form_id = 'quick-add-' | append: section_id | append: card_product.id %}
         {% if quick_add == 'standard' %}
           <div class="quick-add no-js-hidden">
