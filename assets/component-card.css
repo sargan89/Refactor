@@ -533,6 +533,10 @@
   line-height: 42px;
 }
 
+.collection .quick-add {
+  margin-bottom: 80px;
+}
+
 .collection .quick-add__submit {
   margin-top: 10px;
   width: 285px;
