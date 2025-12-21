@@ -423,7 +423,7 @@
 }
 
 @media screen and (max-width: 990px) {
-  .slider-mobile-gutter {
+  slider-component.slider-mobile-gutter {
     padding: 0;
   }
   .collection .card__media .media img {
