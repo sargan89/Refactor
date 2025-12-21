@@ -1330,3 +1330,18 @@ class CartPerformance {
     );
   }
 }
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('/cart.js')
+    .then(response => response.json())
+    .then(cart => {
+      const productIdsInCart = cart.items.map(item => item.product_id);
+
+      document.querySelectorAll('[data-product-id]').forEach(card => {
+        const productId = Number(card.dataset.productId);
+
+        if (productIdsInCart.includes(productId)) {
+          card.remove();
+        }
+      });
+    });
+});
