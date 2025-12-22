@@ -1334,45 +1334,66 @@ class CartPerformance {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  //Function for hiding products
-  const hideProductsInCart = (cart) => {
+  // Селектор секции
+  const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
+  const section = document.querySelector(sectionSelector);
+  if (!section) return;
+
+  // Функция для скрытия товаров из корзины
+  const hideProductsInCart = (cart, container = section) => {
     const productIdsInCart = cart.items.map(item => item.product_id);
 
-    document.querySelectorAll('.product-card').forEach(card => {
+    container.querySelectorAll('.product-card').forEach(card => {
       const productId = Number(card.dataset.productId);
       if (productIdsInCart.includes(productId)) {
         card.setAttribute('hidden', true);
         card.setAttribute('aria-hidden', 'true');
+      } else {
+        card.removeAttribute('hidden');
+        card.removeAttribute('aria-hidden');
       }
     });
   };
 
-  //Get current cart state
+  // 1️⃣ Скрываем товары уже в корзине при загрузке
   fetch('/cart.js')
     .then(response => response.json())
     .then(cart => {
       hideProductsInCart(cart);
     });
 
-  //Intercept all Add to Cart forms on the page
+  // 2️⃣ Перехватываем формы Add to Cart
   document.addEventListener('submit', async (event) => {
     const form = event.target;
+
     if (!form.matches('form[action="/cart/add"]')) return;
 
     event.preventDefault();
     const formData = new FormData(form);
 
-    //Add the product via Ajax
-    const response = await fetch('/cart/add.js', {
+    // Ajax Add to Cart
+    const cart = await fetch('/cart/add.js', {
       method: 'POST',
       body: formData,
       headers: { 'Accept': 'application/json' }
-    });
+    }).then(res => res.json());
 
-    const cart = await response.json();
+    // 3️⃣ Section Rendering API
+    const sectionId = section.dataset.id; // берём из data-id
+    const sectionsResponse = await fetch(`/?sections=${sectionId}`);
+    const sectionsJson = await sectionsResponse.json();
 
-    //Hide added product
-    hideProductsInCart(cart);
+    const parser = new DOMParser();
+    const newDoc = parser.parseFromString(sectionsJson[sectionId], 'text/html');
+    const newSection = newDoc.querySelector(sectionSelector);
+
+    if (newSection) {
+      section.replaceWith(newSection);
+    }
+
+    // 4️⃣ Скрываем товары из корзины в обновлённой секции
+    const updatedSection = document.querySelector(sectionSelector);
+    hideProductsInCart(cart, updatedSection);
   });
 
 });
