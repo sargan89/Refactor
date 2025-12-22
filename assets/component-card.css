@@ -576,6 +576,13 @@
   margin-left: 5px;
 }
 
+.collection-empty-message {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1rem;
+  color: #777;
+}
+
 /* Card Shapes */
 
 .card--shape .card__content {
