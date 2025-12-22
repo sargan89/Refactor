@@ -1,7 +1,3 @@
-{% for product in section.products %}
-  <pre>product id: {{ product.id }}</pre>
-{% endfor %}
-
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
@@ -124,11 +120,22 @@
                 {% assign lazy_load = true %}
               {% endif %}
 
-              {% assign current_product_id = ',' | append: product.id | append: ',' %}
+        
+              
 
-              {% unless cart_product_ids contains current_product_id %}
+              {% assign hide_product = false %}
+
+              {% for item in cart.items %}
+                {% if item.product.id == product.id %}
+                  {% assign hide_product = true %}
+                {% endif %}
+              {% endfor %}
+
+              {% unless hide_product %}
                 {% render 'card-product', product: product %}
               {% endunless %}
+
+
 
               <li
                 id="Slide-{{ section.id }}-{{ forloop.index }}"
