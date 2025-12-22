@@ -1390,7 +1390,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = event.target;
     if (!form.matches('form[action="/cart/add"]')) return;
 
-    // НЕ preventDefault !
     setTimeout(async () => {
       await reloadCollectionSection();
       await updateProductsFromCart();
