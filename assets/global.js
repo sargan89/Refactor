@@ -1331,60 +1331,69 @@ class CartPerformance {
   }
 }
 
+
+
 document.addEventListener('DOMContentLoaded', () => {
 
   const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
-  const section = document.querySelector(sectionSelector);
-  if (!section) return;
 
-  const hideProductsInCart = (cart, container = document) => {
+
+  const updateHiddenProducts = async () => {
+    const cart = await fetch('/cart.js').then(r => r.json());
+    hideProductsInCart(cart);
+  };
+
+
+  const hideProductsInCart = (cart) => {
     const productIdsInCart = cart.items.map(item => item.product_id);
 
-    container.querySelectorAll('.product-card').forEach(card => {
+    document.querySelectorAll('.product-card').forEach(card => {
       const productId = Number(card.dataset.productId);
       if (productIdsInCart.includes(productId)) {
         card.setAttribute('hidden', true);
         card.setAttribute('aria-hidden', 'true');
-      } else {
-        card.removeAttribute('hidden');
-        card.removeAttribute('aria-hidden');
       }
     });
   };
 
-  fetch('/cart.js')
-    .then(response => response.json())
-    .then(cart => {
-      hideProductsInCart(cart, section);
-    });
+
+  const reloadCollectionSection = async () => {
+    const section = document.querySelector(sectionSelector);
+    if (!section) return;
+
+    const sectionId = section.dataset.id;
+    const response = await fetch(`/?sections=${sectionId}`);
+    const json = await response.json();
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(json[sectionId], 'text/html');
+    const newSection = doc.querySelector(sectionSelector);
+
+    if (newSection) {
+      section.replaceWith(newSection);
+    }
+  };
+
+
+  updateHiddenProducts();
+
 
   document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!form.matches('form[action="/cart/add"]')) return;
 
     event.preventDefault();
-    const formData = new FormData(form);
 
-    const cart = await fetch('/cart/add.js', {
+    const formData = new FormData(form);
+    await fetch('/cart/add.js', {
       method: 'POST',
       body: formData,
-      headers: { 'Accept': 'application/json' }
-    }).then(res => res.json());
+      headers: { Accept: 'application/json' }
+    });
 
-    const sectionId = section.dataset.id; // берем из data-id
-    const sectionsResponse = await fetch(`/?sections=${sectionId}`);
-    const sectionsJson = await sectionsResponse.json();
 
-    const parser = new DOMParser();
-    const newDoc = parser.parseFromString(sectionsJson[sectionId], 'text/html');
-    const newSection = newDoc.querySelector(sectionSelector);
-
-    if (newSection) {
-      section.replaceWith(newSection);
-    }
-
-    const updatedSection = document.querySelector(sectionSelector);
-    hideProductsInCart(cart, updatedSection);
+    await reloadCollectionSection();
+    await updateHiddenProducts();
   });
 
 });
