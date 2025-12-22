@@ -1336,11 +1336,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const sectionSelector = '[id*="featured_collection"]';
 
   //Get cart and remove products from DOM
-  const updateProductsFromCart = async () => {
-    const cart = await fetch('/cart.js').then(r => r.json());
-    removeProductsInCart(cart);
-    updateEmptyState(section);
-  };
+  async function updateProductsFromCart() {
+  const section = document.querySelector('[data-id*="featured_collection"]');
+  if (!section) return;
+  const cart = await fetch('/cart.js').then(r => r.json());
+
+  removeProductsInCart(section, cart);
+  updateEmptyState(section);
+}
 
   //Remove products which are in a cart
   const removeProductsInCart = (cart) => {
