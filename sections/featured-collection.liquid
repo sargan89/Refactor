@@ -212,6 +212,12 @@
           </button>
         </div>
       {%- endif -%}
+
+       <!-- EMPTY STATE -->
+      <div class="collection__empty-state" hidden>
+        All products from this collection are already in your cart.
+      </div>
+
     </slider-component>
 
     {%- if section.settings.show_view_all and more_in_collection -%}
