@@ -1339,6 +1339,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateProductsFromCart = async () => {
     const cart = await fetch('/cart.js').then(r => r.json());
     removeProductsInCart(cart);
+    updateEmptyState(section);
   };
 
   //Remove products which are in a cart
@@ -1352,6 +1353,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   };
+
+  //Update empty state
+  function updateEmptyState(section) {
+    const products = section.querySelectorAll(
+      '.product-card[data-product-id]'
+    );
+    const emptyState = section.querySelector('.collection__empty-state');
+    if (!emptyState) return;
+    emptyState.hidden = products.length !== 0;
+  }
 
   //Rerender collection section
   const reloadCollectionSection = async () => {
