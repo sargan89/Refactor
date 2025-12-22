@@ -1356,28 +1356,14 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   //Update empty state
-  const EMPTY_MESSAGE_CLASS = 'collection-empty-message';
-
-function updateEmptyState(section) {
-  const realProducts = section.querySelectorAll(
-    '.product-card[data-product-id]'
-  );
-
-  let message = section.querySelector(`.${EMPTY_MESSAGE_CLASS}`);
-
-  if (realProducts.length === 0) {
-    if (!message) {
-      message = document.createElement('div');
-      message.className = EMPTY_MESSAGE_CLASS;
-      message.textContent = 'All products from this collection are already in your cart.';
-      message.setAttribute('role', 'status');
-
-      section.appendChild(message);
-    }
-  } else {
-    message?.remove();
+  function updateEmptyState(section) {
+    const products = section.querySelectorAll(
+      '.product-card[data-product-id]'
+    );
+    const emptyState = section.querySelector('.collection__empty-state');
+    if (!emptyState) return;
+    emptyState.hidden = products.length !== 0;
   }
-}
 
   //Rerender collection section
   const reloadCollectionSection = async () => {
