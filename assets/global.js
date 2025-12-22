@@ -1333,7 +1333,7 @@ class CartPerformance {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
+  const sectionSelector = '[id*="featured_collection"]';
 
   //Get cart and remove products from DOM
   const updateProductsFromCart = async () => {
