@@ -1,6 +1,6 @@
-<pre>
-collection product id: {{ product.id }}
-</pre>
+{% for product in section.products %}
+  <pre>product id: {{ product.id }}</pre>
+{% endfor %}
 
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
