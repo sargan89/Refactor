@@ -1331,48 +1331,48 @@ class CartPerformance {
   }
 }
 
+
 document.addEventListener('DOMContentLoaded', () => {
+
+  //Function for hiding products
+  const hideProductsInCart = (cart) => {
+    const productIdsInCart = cart.items.map(item => item.product_id);
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      const productId = Number(card.dataset.productId);
+      if (productIdsInCart.includes(productId)) {
+        card.setAttribute('hidden', true);
+        card.setAttribute('aria-hidden', 'true');
+      }
+    });
+  };
+
+  //Get current cart state
+  fetch('/cart.js')
+    .then(response => response.json())
+    .then(cart => {
+      hideProductsInCart(cart);
+    });
+
+  //Intercept all Add to Cart forms on the page
   document.addEventListener('submit', async (event) => {
     const form = event.target;
-
     if (!form.matches('form[action="/cart/add"]')) return;
 
     event.preventDefault();
-
-    //Add to cart (Ajax)
     const formData = new FormData(form);
 
-    await fetch('/cart/add.js', {
+    //Add the product via Ajax
+    const response = await fetch('/cart/add.js', {
       method: 'POST',
       body: formData,
-      headers: {
-        'Accept': 'application/json'
-      }
+      headers: { 'Accept': 'application/json' }
     });
 
-    //Find Featured Collection section
-    const section = document.querySelector('section[id^="shopify-section-"][id*="featured_collection"]');
+    const cart = await response.json();
 
-    if (!section) return;
-
-    //Extract section id
-    // shopify-section-template--...__featured_collection_hLMekP
-    const sectionId = section.id.replace('shopify-section-', '');
-
-    //Re-render section via Section Rendering API
-    const response = await fetch(`/?sections=${sectionId}`);
-    const sections = await response.json();
-
-    const newHtml = sections[sectionId];
-    if (!newHtml) return;
-
-    //Replace section DOM
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(newHtml, 'text/html');
-    const newSection = doc.querySelector('section');
-
-    if (newSection) {
-      section.replaceWith(newSection);
-    }
+    //Hide added product
+    hideProductsInCart(cart);
   });
+
 });
