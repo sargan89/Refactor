@@ -1337,11 +1337,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
 
+  // 1️⃣ Получаем cart и удаляем продукты из DOM
   const updateProductsFromCart = async () => {
     const cart = await fetch('/cart.js').then(r => r.json());
     removeProductsInCart(cart);
   };
 
+  // 2️⃣ Удаляем карточки продуктов, которые уже в корзине
   const removeProductsInCart = (cart) => {
     const productIdsInCart = cart.items.map(item => item.product_id);
 
@@ -1353,6 +1355,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  // Rerender collection section
   const reloadCollectionSection = async () => {
     const section = document.querySelector(sectionSelector);
     if (!section) return;
@@ -1370,8 +1373,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  //Initialization
   updateProductsFromCart();
 
+  //Add to Cart - Update collection - Remove products
   document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!form.matches('form[action="/cart/add"]')) return;
