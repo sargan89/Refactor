@@ -1377,21 +1377,15 @@ document.addEventListener('DOMContentLoaded', () => {
   updateProductsFromCart();
 
   //Add to Cart - Update collection - Remove products
-  document.addEventListener('submit', async (event) => {
+  document.addEventListener('submit', (event) => {
     const form = event.target;
     if (!form.matches('form[action="/cart/add"]')) return;
 
-    event.preventDefault();
-
-    const formData = new FormData(form);
-    await fetch('/cart/add.js', {
-      method: 'POST',
-      body: formData,
-      headers: { Accept: 'application/json' }
-    });
-
-    await reloadCollectionSection();
-    await updateProductsFromCart();
+    // НЕ preventDefault !
+    setTimeout(async () => {
+      await reloadCollectionSection();
+      await updateProductsFromCart();
+    }, 300);
   });
 
 });
