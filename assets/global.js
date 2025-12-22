@@ -1367,7 +1367,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   //Rerender collection section
   const reloadCollectionSection = async () => {
-    const section = document.querySelector(sectionSelector);
     if (!section) return;
 
     const sectionId = section.dataset.id;
