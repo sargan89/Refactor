@@ -105,7 +105,7 @@
         {%- if section.settings.collection.products.size > 0 -%}
 
           {% assign cart_product_ids = ',' %}
-          {% if cart and cart.items %}
+          {% if cart != blank %}
             {% for item in cart.items %}
               {% assign cart_product_ids = cart_product_ids
                 | append: item.product.id
@@ -119,14 +119,11 @@
               {% if lazy_load == false and forloop.index > max_columns_to_show %}
                 {% assign lazy_load = true %}
               {% endif %}
-              
+
               {% assign current_product_id = ',' | append: product.id | append: ',' %}
 
               {% unless cart_product_ids contains current_product_id %}
-                {% render 'card-product',
-                  product: product,
-                  show_quick_add: true
-                %}
+                {% render 'card-product', product: product %}
               {% endunless %}
 
               <li
