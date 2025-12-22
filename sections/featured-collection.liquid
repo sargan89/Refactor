@@ -1,3 +1,13 @@
+<pre style="background:#eee;padding:10px">
+{% if cart %}
+cart exists: true
+cart items: {{ cart.items.size }}
+{% else %}
+cart exists: false
+cart items: 0
+{% endif %}
+</pre>
+
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
