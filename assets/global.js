@@ -1331,16 +1331,13 @@ class CartPerformance {
   }
 }
 
-
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Селектор секции
   const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
   const section = document.querySelector(sectionSelector);
   if (!section) return;
 
-  // Функция для скрытия товаров из корзины
-  const hideProductsInCart = (cart, container = section) => {
+  const hideProductsInCart = (cart, container = document) => {
     const productIdsInCart = cart.items.map(item => item.product_id);
 
     container.querySelectorAll('.product-card').forEach(card => {
@@ -1355,31 +1352,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  // 1️⃣ Скрываем товары уже в корзине при загрузке
   fetch('/cart.js')
     .then(response => response.json())
     .then(cart => {
-      hideProductsInCart(cart);
+      hideProductsInCart(cart, section);
     });
 
-  // 2️⃣ Перехватываем формы Add to Cart
   document.addEventListener('submit', async (event) => {
     const form = event.target;
-
     if (!form.matches('form[action="/cart/add"]')) return;
 
     event.preventDefault();
     const formData = new FormData(form);
 
-    // Ajax Add to Cart
     const cart = await fetch('/cart/add.js', {
       method: 'POST',
       body: formData,
       headers: { 'Accept': 'application/json' }
     }).then(res => res.json());
 
-    // 3️⃣ Section Rendering API
-    const sectionId = section.dataset.id; // берём из data-id
+    const sectionId = section.dataset.id; // берем из data-id
     const sectionsResponse = await fetch(`/?sections=${sectionId}`);
     const sectionsJson = await sectionsResponse.json();
 
@@ -1391,7 +1383,6 @@ document.addEventListener('DOMContentLoaded', () => {
       section.replaceWith(newSection);
     }
 
-    // 4️⃣ Скрываем товары из корзины в обновлённой секции
     const updatedSection = document.querySelector(sectionSelector);
     hideProductsInCart(cart, updatedSection);
   });
