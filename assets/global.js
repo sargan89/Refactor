@@ -1349,12 +1349,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.product-card').forEach(card => {
       const productId = Number(card.dataset.productId);
-
       if (productIdsInCart.includes(productId)) {
-        const gridItem = card.closest('.grid__item');
-        if (gridItem) {
-          gridItem.remove(); // 🔥 полностью удаляем карточку
-        }
+        card.remove();
       }
     });
   };
