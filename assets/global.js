@@ -1331,8 +1331,6 @@ class CartPerformance {
   }
 }
 
-
-
 document.addEventListener('DOMContentLoaded', () => {
 
   const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
