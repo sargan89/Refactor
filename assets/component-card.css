@@ -569,10 +569,6 @@
   margin: 0 auto;
 }
 
-.collection .card.card--standard:has(.card__inner:empty) {
-  display: none;
-}
-
 .collection .quick-add__submit:after {
   --border-opacity: none;
 }
