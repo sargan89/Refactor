@@ -1337,13 +1337,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
 
-
+  //Get cart and hide products
   const updateHiddenProducts = async () => {
     const cart = await fetch('/cart.js').then(r => r.json());
     hideProductsInCart(cart);
   };
 
-
+  //Hide products in cart
   const hideProductsInCart = (cart) => {
     const productIdsInCart = cart.items.map(item => item.product_id);
 
@@ -1356,7 +1356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-
+  //Reload collection section
   const reloadCollectionSection = async () => {
     const section = document.querySelector(sectionSelector);
     if (!section) return;
@@ -1374,10 +1374,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-
+  //Primary initialization
   updateHiddenProducts();
 
-
+  //Interception Add to Cart
   document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!form.matches('form[action="/cart/add"]')) return;
@@ -1391,9 +1391,8 @@ document.addEventListener('DOMContentLoaded', () => {
       headers: { Accept: 'application/json' }
     });
 
-
-    await reloadCollectionSection();
-    await updateHiddenProducts();
+    await reloadCollectionSection(); // DOM has been updated
+    await updateHiddenProducts();    // Apply hidden to new DOM
   });
 
 });
