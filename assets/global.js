@@ -1337,26 +1337,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sectionSelector = '#collection-template--25881326453011__featured_collection_hLMekP';
 
-  //Get cart and hide products
-  const updateHiddenProducts = async () => {
+  const updateProductsFromCart = async () => {
     const cart = await fetch('/cart.js').then(r => r.json());
-    hideProductsInCart(cart);
+    removeProductsInCart(cart);
   };
 
-  //Hide products in cart
-  const hideProductsInCart = (cart) => {
+  const removeProductsInCart = (cart) => {
     const productIdsInCart = cart.items.map(item => item.product_id);
 
     document.querySelectorAll('.product-card').forEach(card => {
       const productId = Number(card.dataset.productId);
       if (productIdsInCart.includes(productId)) {
-        card.setAttribute('hidden', true);
-        card.setAttribute('aria-hidden', 'true');
+        card.remove();
       }
     });
   };
 
-  //Reload collection section
   const reloadCollectionSection = async () => {
     const section = document.querySelector(sectionSelector);
     if (!section) return;
@@ -1374,10 +1370,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  //Primary initialization
-  updateHiddenProducts();
+  updateProductsFromCart();
 
-  //Interception Add to Cart
   document.addEventListener('submit', async (event) => {
     const form = event.target;
     if (!form.matches('form[action="/cart/add"]')) return;
@@ -1391,8 +1385,8 @@ document.addEventListener('DOMContentLoaded', () => {
       headers: { Accept: 'application/json' }
     });
 
-    await reloadCollectionSection(); // DOM has been updated
-    await updateHiddenProducts();    // Apply hidden to new DOM
+    await reloadCollectionSection();
+    await updateProductsFromCart();
   });
 
 });
