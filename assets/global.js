@@ -1334,12 +1334,13 @@ class CartPerformance {
 document.addEventListener('DOMContentLoaded', () => {
 
   const sectionSelector = '[id*="featured_collection"]';
-  const section = document.querySelector(sectionSelector);
 
   //Get cart and remove products from DOM
   const updateProductsFromCart = async () => {
     const cart = await fetch('/cart.js').then(r => r.json());
     removeProductsInCart(cart);
+
+    const section = document.querySelector(sectionSelector);
     updateEmptyState(section);
   };
 
@@ -1367,6 +1368,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   //Rerender collection section
   const reloadCollectionSection = async () => {
+    const section = document.querySelector(sectionSelector);
     if (!section) return;
 
     const sectionId = section.dataset.id;
