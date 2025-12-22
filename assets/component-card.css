@@ -569,6 +569,10 @@
   margin: 0 auto;
 }
 
+.product-card[hidden] {
+  display: none !important;
+}
+
 .collection .quick-add__submit:after {
   --border-opacity: none;
 }
